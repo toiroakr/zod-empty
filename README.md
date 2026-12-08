@@ -81,6 +81,12 @@ pnpm test
 Use `pnpm format` to format files and `pnpm lint:fix` to apply safe lint fixes.
 The React Hook Form sample is included in the pnpm workspace and uses the local library build.
 
+`pnpm test` also runs fast-check properties for nested schemas and independent
+default-value clones, with 300 generated cases per property. Run only these tests
+with `pnpm exec vitest run src/index.property.spec.ts`. On failure, fast-check
+reports a minimized counterexample, `seed`, and `path`; add the reported `seed`
+and `path` to that property's `fc.assert` options to replay it.
+
 ### Dependency updates
 
 Dependency updates use a seven-day release-age policy in both Renovate and pnpm.
