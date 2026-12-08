@@ -37,6 +37,32 @@ const schemaCase: (depth: number) => fc.Arbitrary<SchemaCase> = fc.memo<SchemaCa
   const child = schemaCase(depth - 1);
   return fc.oneof(
     primitive,
+    child.map((item) => ({ schema: z.array(item.schema), initialized: [], emptied: [] })),
+    child.map((item) => ({
+      schema: z.record(z.string(), item.schema),
+      initialized: {},
+      emptied: {},
+    })),
+    child.map((item) => ({
+      schema: z.set(item.schema),
+      initialized: new Set(),
+      emptied: new Set(),
+    })),
+    child.map((item) => ({
+      schema: z.map(z.string(), item.schema),
+      initialized: new Map(),
+      emptied: new Map(),
+    })),
+    fc.tuple(child, child).map(([left, right]) => ({
+      schema: z.union([left.schema, right.schema]),
+      initialized: left.initialized,
+      emptied: left.emptied,
+    })),
+    fc.tuple(child, child).map(([left, right]) => ({
+      schema: z.intersection(z.object({ left: left.schema }), z.object({ right: right.schema })),
+      initialized: { left: left.initialized, right: right.initialized },
+      emptied: { left: left.emptied, right: right.emptied },
+    })),
     fc.array(child, { maxLength: 4 }).map((items) => {
       const [first, ...rest] = items;
       return {
@@ -126,6 +152,72 @@ describe("generated schema properties", () => {
         expect(original.payload.nested).toEqual(value);
       }),
       { numRuns: 300, examples: [[{ "": { ["__proto__"]: 0 } }], [{ "": -0 }]] },
+    );
+  });
+});
+
+describe("generated schema boundaries", () => {
+  it("keeps the first enum choice and discriminator branch", () => {
+    fc.assert(
+      fc.property(fc.uniqueArray(fc.string(), { minLength: 2, maxLength: 8 }), (values) => {
+        const [first, ...rest] = values;
+        const enumeration = z.enum([first!, ...rest]);
+        expect(init(enumeration)).toBe(enumeration.options[0]);
+        expect(enumeration.safeParse(init(enumeration)).success).toBe(true);
+        const schema = z.discriminatedUnion(
+          "kind",
+          values.map((kind) => z.object({ kind: z.literal(kind), value: z.string() })),
+        );
+        expect(init(schema)).toEqual({ kind: first, value: "" });
+        expect(empty(schema)).toEqual({ kind: first, value: null });
+      }),
+      { numRuns: 300 },
+    );
+  });
+
+  it("applies transforms during init and keeps the input structure during empty", () => {
+    fc.assert(
+      fc.property(fc.string(), fc.integer(), (suffix, offset) => {
+        expect(init(z.string().transform((value) => value + suffix))).toBe(suffix);
+        expect(empty(z.string().transform((value) => value + suffix))).toBeNull();
+        expect(init(z.number().transform((value) => value + offset))).toBe(offset);
+      }),
+      { numRuns: 300 },
+    );
+  });
+
+  it.each([
+    ["init", init],
+    ["empty", empty],
+  ] as const)("%s clones dates, regular expressions, maps and sets", (_name, generate) => {
+    fc.assert(
+      fc.property(
+        fc.integer({ min: -1000000000, max: 1000000000 }),
+        fc.string(),
+        (timestamp, text) => {
+          const key = { text };
+          const original = {
+            date: new Date(timestamp),
+            regexp: /a+/gi,
+            map: new Map([[key, { text }]]),
+            set: new Set([{ text }]),
+          };
+          const schema = z.unknown().default(original);
+          const first = generate(schema) as typeof original;
+          const second = generate(schema) as typeof original;
+          expect(first).toEqual(original);
+          expect(second).toEqual(original);
+          expect([...first.map.keys()][0]).not.toBe(key);
+          first.date.setTime(timestamp + 1);
+          first.map.clear();
+          first.set.clear();
+          first.regexp.lastIndex = 3;
+          expect(second).toEqual(original);
+          expect(second.date.getTime()).toBe(timestamp);
+          expect(second.regexp.lastIndex).toBe(0);
+        },
+      ),
+      { numRuns: 300 },
     );
   });
 });
