@@ -208,6 +208,16 @@ describe("generated schema boundaries", () => {
           expect(first).toEqual(original);
           expect(second).toEqual(original);
           expect([...first.map.keys()][0]).not.toBe(key);
+          const firstKey = [...first.map.keys()][0]!;
+          firstKey.text = `${text}!`;
+          first.map.get(firstKey)!.text = `${text}!`;
+          [...first.set][0]!.text = `${text}!`;
+          expect(key.text).toBe(text);
+          expect([...original.map.values()][0]!.text).toBe(text);
+          expect([...original.set][0]!.text).toBe(text);
+          expect([...second.map.keys()][0]!.text).toBe(text);
+          expect([...second.map.values()][0]!.text).toBe(text);
+          expect([...second.set][0]!.text).toBe(text);
           first.date.setTime(timestamp + 1);
           first.map.clear();
           first.set.clear();
