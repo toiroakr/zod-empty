@@ -89,6 +89,10 @@ and `path` to that property's `fc.assert` options to replay it.
 Generated object-schema keys exclude `__proto__`, which Zod ignores during parsing;
 default-value cloning still tests nested own `__proto__` keys explicitly.
 
+### Property-based tests
+
+Additional generated properties cover recursive arrays, records, Maps, Sets, unions and intersections, discriminator choices, transforms, and independent structured defaults. They run as part of the normal test suite.
+
 ### Dependency updates
 
 Dependency updates use a seven-day release-age policy in both Renovate and pnpm.
