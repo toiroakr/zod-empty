@@ -4,6 +4,15 @@ import { z } from "zod";
 import { empty, init } from ".";
 
 describe("make empty", () => {
+  it("omits __proto__ object schema keys consistently with Zod", () => {
+    const schema = z.object({ ["__proto__"]: z.literal("") });
+    expect(schema.parse({ ["__proto__"]: "" })).toEqual({});
+    expect(init(schema)).toEqual({});
+    expect(empty(schema)).toEqual({});
+    expect(Object.getPrototypeOf(init(schema))).toBe(Object.prototype);
+    expect(Object.getPrototypeOf(empty(schema))).toBe(Object.prototype);
+  });
+
   describe("primitives", () => {
     it("string", () => {
       const schema = z.string();
@@ -244,6 +253,54 @@ describe("make empty", () => {
   });
 
   describe("default", () => {
+    it("does not call constructors when cloning nested class instances", () => {
+      class RequiresArgument {
+        constructor(public value: string) {
+          if (value === undefined) throw new Error("value is required");
+        }
+      }
+      const schema = z.unknown().default({ nested: new RequiresArgument("ok") });
+      for (const generate of [init, empty]) {
+        const result = generate(schema) as { nested: { value: string } };
+        expect(result).toEqual({ nested: { value: "ok" } });
+        expect(Object.getPrototypeOf(result.nested)).toBe(Object.prototype);
+      }
+    });
+
+    it("clones dates, regular expressions, maps and sets while preserving callbacks", () => {
+      const callback = () => "value";
+      const value = {
+        date: new Date("2025-01-01T00:00:00Z"),
+        regexp: /value/gi,
+        map: new Map([["key", { nested: 1 }]]),
+        set: new Set([{ nested: 2 }]),
+        callback,
+      };
+      const schema = z.unknown().default(value);
+      for (const generate of [init, empty]) {
+        const result = generate(schema) as typeof value;
+        expect(result).toEqual(value);
+        expect(result.date).not.toBe(value.date);
+        expect(result.regexp).not.toBe(value.regexp);
+        expect(result.map).not.toBe(value.map);
+        expect(result.map.get("key")).not.toBe(value.map.get("key"));
+        expect(result.set).not.toBe(value.set);
+        expect([...result.set][0]).not.toBe([...value.set][0]);
+        expect(result.callback).toBe(callback);
+      }
+    });
+
+    it("preserves nested own __proto__ keys when cloning defaults", () => {
+      const value = { "": { ["__proto__"]: 0 } };
+      const schema = z.unknown().default(value);
+      for (const generate of [init, empty]) {
+        const result = generate(schema) as typeof value;
+        expect(result).toEqual(value);
+        expect(Object.hasOwn(result[""], "__proto__")).toBe(true);
+        expect(Object.getPrototypeOf(result[""])).toBe(Object.prototype);
+      }
+    });
+
     it("string", () => {
       const schema = z.string().default("default");
       expect(init(schema)).toBe("default");

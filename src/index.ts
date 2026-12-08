@@ -1,5 +1,38 @@
-import clone from "just-clone";
 import type z from "zod";
+
+function clone(value: unknown): unknown {
+  const tag = Object.prototype.toString.call(value);
+  switch (tag) {
+    case "[object Date]":
+      return new Date((value as Date).getTime());
+    case "[object RegExp]": {
+      const regexp = value as RegExp;
+      return new RegExp(regexp.source, regexp.flags);
+    }
+    case "[object Map]":
+      return new Map(
+        [...(value as Map<unknown, unknown>)].map(([key, entry]) => [clone(key), clone(entry)]),
+      );
+    case "[object Set]":
+      return new Set([...(value as Set<unknown>)].map(clone));
+    case "[object Array]":
+    case "[object Object]": {
+      const result = tag === "[object Array]" ? [] : {};
+      const record = value as Record<string, unknown>;
+      for (const key in record) {
+        Object.defineProperty(result, key, {
+          value: clone(record[key]),
+          enumerable: true,
+          writable: true,
+          configurable: true,
+        });
+      }
+      return result;
+    }
+    default:
+      return value;
+  }
+}
 
 interface ZodDefWithShape {
   typeName?: string;
