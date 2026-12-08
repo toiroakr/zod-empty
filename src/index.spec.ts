@@ -4,6 +4,15 @@ import { z } from "zod";
 import { empty, init } from ".";
 
 describe("make empty", () => {
+  it("omits __proto__ object schema keys consistently with Zod", () => {
+    const schema = z.object({ ["__proto__"]: z.literal("") });
+    expect(schema.parse({ ["__proto__"]: "" })).toEqual({});
+    expect(init(schema)).toEqual({});
+    expect(empty(schema)).toEqual({});
+    expect(Object.getPrototypeOf(init(schema))).toBe(Object.prototype);
+    expect(Object.getPrototypeOf(empty(schema))).toBe(Object.prototype);
+  });
+
   describe("primitives", () => {
     it("string", () => {
       const schema = z.string();
