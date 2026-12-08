@@ -86,6 +86,8 @@ default-value clones, with 300 generated cases per property. Run only these test
 with `pnpm exec vitest run src/index.property.spec.ts`. On failure, fast-check
 reports a minimized counterexample, `seed`, and `path`; add the reported `seed`
 and `path` to that property's `fc.assert` options to replay it.
+Generated object-schema keys exclude `__proto__`, which Zod ignores during parsing;
+default-value cloning still tests nested own `__proto__` keys explicitly.
 
 ### Dependency updates
 

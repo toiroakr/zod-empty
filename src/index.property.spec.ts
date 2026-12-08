@@ -10,6 +10,17 @@ interface SchemaCase {
   emptied: unknown;
 }
 
+function expectIndependent(original: unknown, copy: unknown): void {
+  if (original === null || typeof original !== "object") return;
+  expect(copy).not.toBe(original);
+  for (const key of Object.keys(original)) {
+    expectIndependent(
+      (original as Record<string, unknown>)[key],
+      (copy as Record<string, unknown>)[key],
+    );
+  }
+}
+
 const primitive: fc.Arbitrary<SchemaCase> = fc.oneof(
   fc.constant({ schema: z.string(), initialized: "", emptied: null }),
   fc.constant({ schema: z.number(), initialized: 0, emptied: null }),
@@ -34,15 +45,23 @@ const schemaCase: (depth: number) => fc.Arbitrary<SchemaCase> = fc.memo<SchemaCa
         emptied: items.map((item) => item.emptied),
       };
     }),
-    fc.dictionary(fc.string({ maxLength: 15 }), child, { maxKeys: 4 }).map((shape) => ({
-      schema: z.object(
-        Object.fromEntries(Object.entries(shape).map(([key, item]) => [key, item.schema])),
-      ),
-      initialized: Object.fromEntries(
-        Object.entries(shape).map(([key, item]) => [key, item.initialized]),
-      ),
-      emptied: Object.fromEntries(Object.entries(shape).map(([key, item]) => [key, item.emptied])),
-    })),
+    fc
+      .dictionary(
+        fc.string({ maxLength: 15 }).filter((key) => key !== "__proto__"),
+        child,
+        { maxKeys: 4 },
+      )
+      .map((shape) => ({
+        schema: z.object(
+          Object.fromEntries(Object.entries(shape).map(([key, item]) => [key, item.schema])),
+        ),
+        initialized: Object.fromEntries(
+          Object.entries(shape).map(([key, item]) => [key, item.initialized]),
+        ),
+        emptied: Object.fromEntries(
+          Object.entries(shape).map(([key, item]) => [key, item.emptied]),
+        ),
+      })),
     fc
       .tuple(child, fc.constantFrom("optional", "nullable", "readonly", "lazy"))
       .map(([item, wrapper]) => ({
@@ -81,6 +100,7 @@ describe("generated schema properties", () => {
     fc.assert(
       fc.property(fc.jsonValue(), (value) => {
         const original = { payload: { nested: value } };
+        const snapshot = structuredClone(original);
         const schema = z.unknown().default(original);
         const first = generate(schema) as typeof original;
         const second = generate(schema) as typeof original;
@@ -88,11 +108,24 @@ describe("generated schema properties", () => {
         expect(second).toEqual(original);
         expect(first.payload).not.toBe(second.payload);
         expect(first.payload).not.toBe(original.payload);
+        expectIndependent(original, first);
+        expectIndependent(original, second);
+        expectIndependent(first, second);
+        if (Array.isArray(first.payload.nested)) {
+          first.payload.nested.push("changed");
+        } else if (first.payload.nested !== null && typeof first.payload.nested === "object") {
+          Object.defineProperty(first.payload.nested, "", {
+            value: Symbol("changed"),
+            enumerable: true,
+          });
+        }
+        expect(second).toEqual(snapshot);
+        expect(original).toEqual(snapshot);
         first.payload.nested = "changed";
         expect(second.payload.nested).toEqual(value);
         expect(original.payload.nested).toEqual(value);
       }),
-      { numRuns: 300, examples: [[{ "": { ["__proto__"]: 0 } }]] },
+      { numRuns: 300, examples: [[{ "": { ["__proto__"]: 0 } }], [{ "": -0 }]] },
     );
   });
 });
