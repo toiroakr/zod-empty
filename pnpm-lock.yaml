@@ -217,7 +217,7 @@ snapshots:
 					"specifier": "^19.3.1",
 					"version": "19.3.1",
 				},
-				"react-hook-form": "7.92.0",
+				"react-hook-form": "7.93.0",
 				"zod": "4.6.7",
 				"zod-empty": "workspace:*",
 			},
@@ -518,7 +518,7 @@ snapshots:
 				},
 				"react-hook-form": {
 					"specifier": "^7.55.0",
-					"version": "7.92.0",
+					"version": "7.93.0",
 				},
 				"superstruct": {
 					"specifier": ">=0.12.0",
@@ -1999,8 +1999,8 @@ snapshots:
 			},
 		},
 
-		"react-hook-form@7.92.0": {
-			"integrity": "sha512-O5ILyY5fYHN7N13Pfxpe55KboyNFsJdM03BHpshQkClJd8raugiAUGY7VjifITrfhVxyx81ko25azXCoayhf1w==",
+		"react-hook-form@7.93.0": {
+			"integrity": "sha512-2SOCGeOwo6l9e9ztFj43WaqfxHYmum0hPtESqbfLxMJVdcDtHk6SU0Jp5ErBDNYilCO6hRJeMu79cqZuMQAhsA==",
 			"engines": {"node": ">=18.0.0"},
 			"peerDependencies": {
 				"@types/react": {
