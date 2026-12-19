@@ -27,7 +27,7 @@ workflows:
         - 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'
         - 'actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce'
         - 'juliangruber/read-file-action@271ff311a4947af354c6abcd696a306553b9ec18'
-        - 'marocchino/sticky-pull-request-comment@5770ad5eb8f42dd2c4f34da00c94c5381e49af88'
+        - 'marocchino/sticky-pull-request-comment@ce9fea08e4be7d9049893dc16adce10d344b6b2c'
         - 'pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115'
     '.github/workflows/verify-lockfile.yml':
         - 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'
@@ -57,9 +57,9 @@ dependencies:
         commit: 'sha1-271ff311a4947af354c6abcd696a306553b9ec18'
         owner_id: 10247
         repo_id: 244608449
-    'marocchino/sticky-pull-request-comment@5770ad5eb8f42dd2c4f34da00c94c5381e49af88':
-        ref: 'v3.0.5'
-        commit: 'sha1-5770ad5eb8f42dd2c4f34da00c94c5381e49af88'
+    'marocchino/sticky-pull-request-comment@ce9fea08e4be7d9049893dc16adce10d344b6b2c':
+        ref: 'v4.0.0'
+        commit: 'sha1-ce9fea08e4be7d9049893dc16adce10d344b6b2c'
         owner_id: 128431
         repo_id: 223043916
     'pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115':
