@@ -64,7 +64,7 @@
     "@vitest/coverage-v8": "5.1.2",
     "@vitest/ui": "5.1.2",
     "fast-check": "4.11.0",
-    "lefthook": "2.3.2",
+    "lefthook": "2.3.3",
     "oxfmt": "0.82.0",
     "oxlint": "1.97.0",
     "pkg-pr-new": "0.0.95",
