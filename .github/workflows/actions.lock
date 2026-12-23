@@ -21,7 +21,7 @@ workflows:
         - 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'
         - 'actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc'
         - 'actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce'
-        - 'changesets/action@ae32849d5ba541f9ae29e40e22a623bc13562f51'
+        - 'changesets/action@8e7ff653316c02f4d48119ea3c54515d9625d65a'
         - 'pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115'
     '.github/workflows/test.yaml':
         - 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1'
@@ -47,9 +47,9 @@ dependencies:
         commit: 'sha1-8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce'
         owner_id: 44036562
         repo_id: 189476904
-    'changesets/action@ae32849d5ba541f9ae29e40e22a623bc13562f51':
-        ref: 'v2.1.2'
-        commit: 'sha1-ae32849d5ba541f9ae29e40e22a623bc13562f51'
+    'changesets/action@8e7ff653316c02f4d48119ea3c54515d9625d65a':
+        ref: 'v2.2.0'
+        commit: 'sha1-8e7ff653316c02f4d48119ea3c54515d9625d65a'
         owner_id: 51163350
         repo_id: 202093906
     'juliangruber/read-file-action@271ff311a4947af354c6abcd696a306553b9ec18':
