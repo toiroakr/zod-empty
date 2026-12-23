@@ -9,7 +9,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@hookform/resolvers": "7.0.16",
+    "@hookform/resolvers": "7.0.21",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-hook-form": "7.93.0",
