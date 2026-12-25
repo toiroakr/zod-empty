@@ -198,7 +198,7 @@ snapshots:
 				"lefthook": "2.3.3",
 				"oxfmt": "0.83.0",
 				"oxlint": "1.98.0",
-				"pkg-pr-new": "0.0.95",
+				"pkg-pr-new": "0.0.96",
 				"tsdown": "0.23.10",
 				"typescript": "7.1.2",
 				"vitest": "5.1.2",
@@ -1955,8 +1955,8 @@ snapshots:
 			"engines": {"node": ">=12"},
 		},
 
-		"pkg-pr-new@0.0.95": {
-			"integrity": "sha512-rpuo5k4FIEHW7A84KBGE4iNTbBxX1+ehtKSKOeRXWuxdIEQCOhSg1X8Wop0Hpn+/YYH1AoKTkHg7RZqsdsZ2zQ==",
+		"pkg-pr-new@0.0.96": {
+			"integrity": "sha512-Bf+yC07plGl4//ojB/w8JM15+k+EXU7t5dfDTgOo5sNCAM9Ap7ZLQ9CKnqG4Pt5MuY3iIA/lc0iDz8ARJSDI9w==",
 			"hasBin": true,
 		},
 
