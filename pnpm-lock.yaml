@@ -224,7 +224,7 @@ snapshots:
 			"devDependencies": {
 				"@types/react": "19.3.4",
 				"@types/react-dom": "19.3.0",
-				"@vitejs/plugin-react": "6.3.1",
+				"@vitejs/plugin-react": "6.4.0",
 				"typescript": "7.1.2",
 				"vite": "8.4.5",
 			},
@@ -1079,6 +1079,10 @@ snapshots:
 			"integrity": "sha512-glFIJDvLNDtJhT9qrMFWLPbvS+skxgt4L0K8Ei2YtnhPysAJnsI7nyxSJxKj4ADeKX0OLjC4ntRkwpLOoS3rwA==",
 		},
 
+		"@rolldown/pluginutils@1.1.2": {
+			"integrity": "sha512-9r1cDtD0TxNBF9lVoW3Xj29xy+K+6581w4SN++wpqCDp+PG7i6hL1iU6H3pxy0ULkApALahn4s8uvN/AsKAIWA==",
+		},
+
 		"@standard-schema/utils@0.3.0": {
 			"integrity": "sha512-e7Mew686owMaPJVNNLs55PUvgz371nKgwsc4vxE49zsODpJEnxgxRo2y/OKrqueavXgZNMDVj3DdHFlaSAeU8g==",
 		},
@@ -1284,8 +1288,8 @@ snapshots:
 			"optional": true,
 		},
 
-		"@vitejs/plugin-react@6.3.1": {
-			"integrity": "sha512-kYc/mQZ8hnpFXNJXdrbm6kUbLya+V+Q5o3V2j06tR+4lVSyY9Pgx0eBw+eYTVseNUiMY2hr/3PM/EHVOYNKuHw==",
+		"@vitejs/plugin-react@6.4.0": {
+			"integrity": "sha512-U2On1kEbvl6L9okr8m5FMTwYmw/FWRStnoiDDJ0LrQFX7MlwliwaauD8xlBwCRGc+GcqqNdymcKd0fdDpAnbfw==",
 			"engines": {"node": "^20.19.0 || >=22.12.0"},
 			"peerDependencies": {
 				"@rolldown/plugin-babel": {
@@ -1297,7 +1301,7 @@ snapshots:
 					"optional": true,
 				},
 				"oxc-transform-react": {
-					"specifier": ">=0.152.0 <0.157.0",
+					"specifier": ">=0.152.0 <0.165.0",
 					"optional": true,
 				},
 				"vite": {
@@ -1306,7 +1310,7 @@ snapshots:
 				},
 			},
 			"dependencies": {
-				"@rolldown/pluginutils": "1.1.1",
+				"@rolldown/pluginutils": "1.1.2",
 			},
 		},
 
