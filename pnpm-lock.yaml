@@ -208,7 +208,7 @@ snapshots:
 
 		"samples/react-hook-form": {
 			"dependencies": {
-				"@hookform/resolvers": "7.0.27",
+				"@hookform/resolvers": "7.0.29",
 				"react": {
 					"specifier": "^19.3.1",
 					"version": "19.3.1",
@@ -449,8 +449,8 @@ snapshots:
 			},
 		},
 
-		"@hookform/resolvers@7.0.27": {
-			"integrity": "sha512-fV2NXz0RsNiW+VaIXvG+TKW5aK9WQeWu4m8OIlmJU/H4DVEm9cIrVYWf7wuw116LmL28IAvjbL2q9WkNbNH0xw==",
+		"@hookform/resolvers@7.0.29": {
+			"integrity": "sha512-KEN4TeWiDHMLP/cQpMFgzV5RtR2zbzanbhQJufNsB9Dmp/RlgfEt4Jr6y/T+TpZniV3ovsScsEBzOzhI0VIH7w==",
 			"peerDependencies": {
 				"@standard-schema/spec": {
 					"specifier": "^1.0.0",
@@ -477,7 +477,7 @@ snapshots:
 					"optional": true,
 				},
 				"ata-validator": {
-					"specifier": "^1.23.0",
+					"specifier": "^1.23.0 || ^2.0.0-0",
 					"optional": true,
 				},
 				"class-transformer": {
