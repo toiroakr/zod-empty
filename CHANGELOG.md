@@ -1,5 +1,11 @@
 # zod-empty
 
+## 2.2.2
+
+### Patch Changes
+
+- 5173848: Preserve nested own `__proto__` keys when `init` and `empty` clone default values.
+
 ## 2.2.1
 
 ### Patch Changes
